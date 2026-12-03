@@ -25,6 +25,6 @@ run([tools/('zipalign.exe' if os.name=='nt' else 'zipalign'),'-f','4',out/'unsig
 apk=out/'aligned.apk'
 if args.keystore:
  if not args.alias or not args.password_env or not os.environ.get(args.password_env):p.error('Signing needs --alias and a populated --password-env')
- apk=out/'ADB-Link-0.1.0-beta.1.apk';signer=tools/('apksigner.bat' if os.name=='nt' else 'apksigner')
+ apk=out/'ADB-Link-0.1.0-beta.2.apk';signer=tools/('apksigner.bat' if os.name=='nt' else 'apksigner')
  run([signer,'sign','--ks',args.keystore,'--ks-key-alias',args.alias,'--ks-pass','env:'+args.password_env,'--out',apk,out/'aligned.apk']);proof=run([signer,'verify','--verbose','--print-certs',apk]);(out/'signature.txt').write_text(proof,encoding='utf-8')
 print(json.dumps({'apk':str(apk),'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'signed':bool(args.keystore)}))

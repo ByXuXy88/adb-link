@@ -1,6 +1,6 @@
 # Pruebas y alcance
 
-Versión preliminar **0.1.0-beta.1**, 4 de diciembre de 2026.
+Versión preliminar **0.1.0-beta.2**, 4 de diciembre de 2026.
 
 | Prueba | Resultado |
 |---|---|
@@ -19,6 +19,12 @@ Antes de fusionar se habían verificado siete casos de ventanas, el bloqueo real
 No se ha probado visibilidad en todas las pantallas protegidas, arranque en frío solo con datos, apagado fiable de adbd mediante un botón, exposición entrante por la red móvil ni un porcentaje de consumo de batería.
 
 La primera migración no pudo iniciar el monitor desde el receptor de fondo de forma inmediata; al iniciar la sesión autorizada de trabajo se verificó el monitor integrado. La migración se repitió iniciando explícitamente esa sesión antes de comprobarlo y pasó. Android puede restringir los inicios de servicios en segundo plano: no se promete recuperación instantánea.
+
+## Revisión beta 2
+
+La segunda revisión cambia el icono adaptativo y la presentación documental. Conserva los servicios y permisos. Se repitieron las nueve comprobaciones del emulador y la actualización en segundo plano del móvil real: ADB, azul, accesibilidad y bytes del APK instalado pasaron. No se usó la pantalla física ni se reinició. Las pruebas unitarias del relé y del protocolo corresponden al código sin cambios funcionales de beta 1.
+
+El esquema y las fichas de valores se dibujan desde SVG y se exportan a PNG para facilitar su lectura y descarga. Las ilustraciones no se presentan como capturas.
 
 ## Captura de la app
 

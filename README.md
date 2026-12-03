@@ -2,15 +2,17 @@
 
 # ADB Link
 
+<img src="docs/icons/adb-link.png" alt="Icono de ADB Link" width="112"/>
+
 **ADB por Tailscale y un punto de actividad para Codex. Una sola app, dos indicadores independientes.**
 
 [![Android 14+](https://img.shields.io/badge/Android-14%2B-00aaff)](docs/GUIA.md)
 [![Preliminar](https://img.shields.io/badge/estado-beta-d820ff)](docs/VERIFICACION.md)
 [![Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-yellow)](LICENSE)
 
-[Descargar APK](https://github.com/ByXuXy88/adb-link/releases) · [Guía paso a paso](docs/GUIA.md) · [Qué se ha probado](docs/VERIFICACION.md)
+[Descargar APK](https://github.com/ByXuXy88/adb-link/releases) · [Configuración con imágenes](docs/CONFIGURACION.md) · [Guía paso a paso](docs/GUIA.md) · [Qué se ha probado](docs/VERIFICACION.md)
 
-![Esquema de conexión remota](docs/conexion.svg)
+![Esquema técnico de conexión remota](docs/conexion.png)
 
 </div>
 
@@ -18,14 +20,20 @@ ADB Link reúne el monitor **ADB** y **Estado de Codex**. El primero comprueba s
 
 Este proyecto es independiente de MorpheFlow. No parchea aplicaciones ni configura repositorios de automatización.
 
+## Cómo dejarlo configurado
+
+[![Valores de configuración por aplicación](docs/configuracion.png)](docs/CONFIGURACION.md)
+
+[Ver cada ajuste, su ubicación y la comprobación final →](docs/CONFIGURACION.md)
+
 ## Qué necesitas
 
 | Componente | Para qué sirve |
 |---|---|
 | [Android Platform Tools / ADB](https://developer.android.com/tools/adb) | Instalar aplicaciones, ejecutar comandos y hacer pruebas con autorización del propietario. |
-| [Tailscale](https://tailscale.com/download) en móvil y PC | Comunicar tus dispositivos mediante una red privada, también con datos móviles. |
-| [Shizuku+](https://github.com/thejaustin/ShizukuPlus) | En el dispositivo probado, prepara y recupera ADB TCP a través de una Wi-Fi de confianza. Su comportamiento depende de Android y de su configuración. |
-| **ADB Link**, Android 14 o superior | Consultar ADB y mostrar el punto de actividad. |
+| <img src="docs/icons/tailscale.png" width="28" alt=""/> [Tailscale](https://tailscale.com/download) en móvil y PC | Comunicar tus dispositivos mediante una red privada, también con datos móviles. |
+| <img src="docs/icons/shizuku-plus.png" width="28" alt=""/> [Shizuku+](https://github.com/thejaustin/ShizukuPlus) | En el dispositivo probado, prepara y recupera ADB TCP a través de una Wi-Fi de confianza. Su comportamiento depende de Android y de su configuración. |
+| <img src="docs/icons/adb-link.png" width="28" alt=""/> **ADB Link**, Android 14 o superior | Consultar ADB y mostrar el punto de actividad. |
 | [scrcpy](https://github.com/Genymobile/scrcpy), opcional | Control visual sobre una conexión ADB ya operativa. |
 
 **No hace falta mantener la Wi-Fi conectada durante toda la sesión.** Primero debe existir un ADB TCP autorizado y operativo. Tras un reinicio en frío, Tailscale por sí solo no lo recuperó en el teléfono probado: hizo falta volver brevemente a la Wi-Fi de confianza. No prometemos arranque en frío solo con datos ni compatibilidad automática con cualquier fabricante.

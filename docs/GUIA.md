@@ -1,5 +1,7 @@
 # Conectar sin mantener un cable o una Wi-Fi
 
+[Ver antes la configuración ilustrada de cada aplicación →](CONFIGURACION.md)
+
 ## 1. Preparar tus dispositivos
 
 Instala [Platform Tools](https://developer.android.com/tools/releases/platform-tools) en el PC y [Tailscale](https://tailscale.com/download) en ambos dispositivos. Inicia sesión en tu propia red privada y verifica que móvil y PC están conectados. No compartas códigos de acceso, enlaces de autorización ni claves ADB en incidencias públicas.

@@ -9,3 +9,8 @@ Source: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/m
 Android, Tailscale, Shizuku+, scrcpy, Codex and OpenAI belong to their respective owners.
 Independent community project; no affiliation or endorsement implied.
 The external applications are not bundled. Their own licenses apply.
+
+Documentation assets:
+- docs/icons/tailscale.png and docs/tailscale-public-screen.png: Tailscale Android client, Copyright (c) 2020 Tailscale & AUTHORS. BSD 3-clause terms retained in docs/licenses/tailscale-android.txt. Sources linked in docs/CONFIGURACION.md.
+- docs/icons/shizuku-plus.png: Shizuku+ source manager/src/main/res/mipmap-xxxhdpi/ic_launcher.png, thejaustin and upstream Shizuku contributors, Apache-2.0. Project https://github.com/thejaustin/ShizukuPlus .
+- ic_adb_link.xml, adaptive launcher and documentation icon adapt the AOSP ADB symbol with added status arcs; original ic_adb.xml and its copyright notice remain unmodified.

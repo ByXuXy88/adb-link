@@ -36,7 +36,7 @@ public final class MainActivity extends Activity {
     button(codex,"Ocultar solo el punto",()->{getSharedPreferences("indicator",0).edit().putBoolean("enabled",false).putString("last_stop","hidden").commit();stopService(new Intent(this,StatusService.class));});
     LinearLayout help=card("Conexión privada");help.addView(text("Tailscale comunica tus dispositivos. ADB debe estar preparado antes; esta app no lo activa ni cambia Shizuku+, el DNS o la VPN. Tras reiniciar puede hacer falta una Wi-Fi de confianza. El uso posterior con datos depende de que ADB siga activo.",16));
     button(help,"Guía y esquema de conexión",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/ByXuXy88/adb-link#readme"))));
-    help.addView(text("Android 14+ · versión preliminar 0.1.0\nPuedes silenciar las notificaciones desde Android. La app respeta esa elección y no vuelve a pedirlas.",14));
+    help.addView(text("Android 14+ · versión preliminar 0.1.0 beta 2\nPuedes silenciar las notificaciones desde Android. La app respeta esa elección y no vuelve a pedirlas.",14));
     probe(false);
   }
   void enableMonitor(){getSharedPreferences("adb_monitor",0).edit().putBoolean("enabled",true).putLong("enabled_since",System.currentTimeMillis()).commit();AdbCore.schedule(this);probe(true);}
