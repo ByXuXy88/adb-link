@@ -34,11 +34,13 @@ Este proyecto es independiente de MorpheFlow. No parchea aplicaciones ni configu
 
 | Indicador | Qué significa | Qué no demuestra |
 |---|---|---|
-| Aviso ADB / entrada de la app en «Aplicaciones activas» | El monitor recibe un paquete válido de ADB en `127.0.0.1:5555`. | Que un PC esté conectado. Su ausencia tampoco garantiza que ADB esté apagado: el monitor puede estar detenido. |
+| Aviso «ADB» o resultado de la comprobación en la app | El monitor recibe un paquete válido de ADB en `127.0.0.1:5555`. | Que un PC esté conectado. Su ausencia tampoco garantiza que ADB esté apagado: el monitor puede estar detenido. |
 | 🔵 Azul | Trabajo en segundo plano. | Que se esté usando la pantalla. |
 | 🟣 Morado | Uso de la pantalla: abrir apps, tocar o desplazar. | Que la app pueda desbloquear el teléfono. |
 | 🟡 Amarillo | Hace falta una respuesta del propietario. | El contenido de la pregunta: consúltalo en el chat. |
 | 🔴 Rojo | Parado, terminado o sin señal reciente. | La causa exacta de la parada o si se agotó una cuota. |
+
+Como los dos servicios pertenecen ahora a una sola app, la entrada «ADB Link» en «Aplicaciones activas» puede aparecer por cualquiera de ellos. Esa entrada, por sí sola, no confirma que ADB responda: consulta el aviso «ADB» o abre la comprobación de la app.
 
 Los canales son silenciosos. Puedes ocultar sus notificaciones sin que la app vuelva a pedir permiso ni cree canales alternativos. Ocultar el punto no detiene ADB, Shizuku+, Tailscale ni el trabajo del PC.
 

@@ -79,7 +79,7 @@ El relé no añade instrucciones automáticamente a otros chats. Solo debes inic
 | Tailscale aparece conectado pero ADB no responde | Tras reiniciar puede faltar preparar ADB; conecta una Wi-Fi de confianza y revisa Shizuku+. Tailscale no inicia adbd. |
 | Puerto de emparejamiento falla | No es el puerto principal de conexión. Vuelve a consultar la ventana actual; los puertos cambian. |
 | ADB muestra `unauthorized` | Desbloquea localmente y revisa la autorización del PC. No compartas la clave privada. |
-| No aparece la entrada ADB Link | Puede estar oculto/detenido el monitor, o no responder ADB local en 5555. Abre la app y pulsa comprobar. La ausencia no demuestra que ADB esté apagado. |
+| No aparece el aviso ADB | Puede estar oculto/detenido el monitor, o no responder ADB local en 5555. Abre la app y pulsa comprobar. La ausencia no demuestra que ADB esté apagado. |
 | El punto no aparece | Comprueba relé, sesión actual, permiso de superposición y la opción voluntaria de accesibilidad. Respeta una ocultación o parada manual. |
 | Rojo sin explicación | Puede ser fin, interrupción o pérdida de señal. Consulta el chat; el color no distingue todas las causas. |
 | DNS falla o otra VPN reemplaza Tailscale | Revisa esa conexión. No desactives permanentemente un DNS privado pagado para ocultar el problema. |
