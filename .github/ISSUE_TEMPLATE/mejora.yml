@@ -1,0 +1,17 @@
+name: Proponer una mejora
+description: Sugiere una mejora de uso, documentación o compatibilidad.
+title: "[Mejora] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema quieres resolver
+      description: Explica el caso de uso sin incluir información personal.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Cómo te gustaría que funcionara
+    validations:
+      required: true

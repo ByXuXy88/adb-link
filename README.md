@@ -1,87 +1,131 @@
 <div align="center">
 
-# ADB Link
+<img src="docs/images/adb-link-banner.svg" alt="ADB Link — Tu móvil a distancia. El estado a la vista." width="760"/>
 
-<img src="docs/icons/adb-link.png" alt="Icono de ADB Link" width="112"/>
+### Tu móvil a distancia. El estado a la vista.
 
-**ADB por Tailscale y un punto de actividad para Codex. Una sola app, dos indicadores independientes.**
+Una app Android para reunir el **monitor ADB** y el **punto de actividad de Codex**.
 
-[![Android 14+](https://img.shields.io/badge/Android-14%2B-00aaff)](docs/GUIA.md)
-[![Preliminar](https://img.shields.io/badge/estado-beta-d820ff)](docs/VERIFICACION.md)
-[![Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-yellow)](LICENSE)
+<p><img src="docs/images/android.svg" alt="Android 14 o posterior" height="28"/> <img src="docs/images/version.svg" alt="Beta 0.1.0 beta 2" height="28"/> <a href="LICENSE"><img src="docs/images/license.svg" alt="Licencia Apache 2.0" height="28"/></a></p>
 
-[Descargar APK](https://github.com/ByXuXy88/adb-link/releases) · [Configuración con imágenes](docs/CONFIGURACION.md) · [Guía paso a paso](docs/GUIA.md) · [Qué se ha probado](docs/VERIFICACION.md)
+[Descargar APK](https://github.com/ByXuXy88/adb-link/releases/tag/v0.1.0-beta.2) · [Cómo empezar](docs/EMPEZAR.md) · [Configuración visual](docs/CONFIGURACION.md) · [Preguntas frecuentes](docs/PREGUNTAS.md) · [Informar de un problema](https://github.com/ByXuXy88/adb-link/issues)
 
-![Esquema técnico de conexión remota](docs/conexion.png)
+<a href="https://github.com/ByXuXy88/adb-link/releases/download/v0.1.0-beta.2/ADB-Link-0.1.0-beta.2.apk"><img src="docs/images/download.svg" alt="Descargar ADB Link beta 2 para Android" width="310"/></a>
+
+**Prepara ADB. Conecta Tailscale. Continúa con datos móviles.**
 
 </div>
 
-ADB Link reúne el monitor **ADB** y **Estado de Codex**. El primero comprueba si el servicio local responde; el segundo muestra si el asistente trabaja en segundo plano, usa la pantalla o espera una respuesta. No activa ADB, no sustituye Tailscale ni concede acceso remoto por sí sola.
+## Qué hace ADB Link
 
-Este proyecto es independiente de MorpheFlow. No parchea aplicaciones ni configura repositorios de automatización.
+Comprueba si el servicio ADB local responde y muestra la actividad de una sesión de trabajo mediante un punto pequeño. Reúne ambos indicadores en una sola app, con controles independientes y notificaciones silenciosas.
 
-## Cómo dejarlo configurado
+La conexión remota utiliza **ADB y Tailscale**. Shizuku+ puede ayudar a preparar y recuperar ADB TCP en la configuración descrita en la guía. ADB Link muestra el estado; no activa la depuración ni concede acceso al móvil por sí sola.
 
-[![Valores de configuración por aplicación](docs/configuracion.png)](docs/CONFIGURACION.md)
-
-[Ver cada ajuste, su ubicación y la comprobación final →](docs/CONFIGURACION.md)
-
-## Qué necesitas
-
-| Componente | Para qué sirve |
+| Función | Para qué sirve |
 |---|---|
-| [Android Platform Tools / ADB](https://developer.android.com/tools/adb) | Instalar aplicaciones, ejecutar comandos y hacer pruebas con autorización del propietario. |
-| <img src="docs/icons/tailscale.png" width="28" alt=""/> [Tailscale](https://tailscale.com/download) en móvil y PC | Comunicar tus dispositivos mediante una red privada, también con datos móviles. |
-| <img src="docs/icons/shizuku-plus.png" width="28" alt=""/> [Shizuku+](https://github.com/thejaustin/ShizukuPlus) | En el dispositivo probado, prepara y recupera ADB TCP a través de una Wi-Fi de confianza. Su comportamiento depende de Android y de su configuración. |
-| <img src="docs/icons/adb-link.png" width="28" alt=""/> **ADB Link**, Android 14 o superior | Consultar ADB y mostrar el punto de actividad. |
-| [scrcpy](https://github.com/Genymobile/scrcpy), opcional | Control visual sobre una conexión ADB ya operativa. |
+| **Monitor ADB** | Comprueba el protocolo en `127.0.0.1:5555`, sin enviar claves ni comandos de control. |
+| **Punto de actividad** | Distingue segundo plano, uso de pantalla, preguntas y fin o pérdida de señal. |
+| **Visibilidad en el bloqueo** | Opción voluntaria que solo dibuja el punto, sin leer ventanas, eventos, capturas ni gestos. |
+| **Controles independientes** | Puedes ocultar el aviso ADB o el punto sin apagar la conexión. |
+| **Relé del PC** | Vincula los estados a un único chat autorizado; no es una integración oficial de Codex. |
+| **Guía para repetir el método** | Explica los ajustes, el arranque, la recuperación y sus límites. |
 
-**No hace falta mantener la Wi-Fi conectada durante toda la sesión.** Primero debe existir un ADB TCP autorizado y operativo. Tras un reinicio en frío, Tailscale por sí solo no lo recuperó en el teléfono probado: hizo falta volver brevemente a la Wi-Fi de confianza. No prometemos arranque en frío solo con datos ni compatibilidad automática con cualquier fabricante.
+## Dentro de la app
 
-## Los dos indicadores
+<div align="center">
+<table>
+<tr><th>Servicio ADB y actividad</th><th>Permisos, conexión y ayuda</th></tr>
+<tr><td><img src="docs/images/app-adb.png" alt="Monitor ADB y leyenda de actividad en la app" width="260"/></td><td><img src="docs/images/app-conexion.png" alt="Controles del punto, conexión privada y acceso a la guía" width="260"/></td></tr>
+</table>
+</div>
 
-| Indicador | Qué significa | Qué no demuestra |
-|---|---|---|
-| Aviso «ADB» o resultado de la comprobación en la app | El monitor recibe un paquete válido de ADB en `127.0.0.1:5555`. | Que un PC esté conectado. Su ausencia tampoco garantiza que ADB esté apagado: el monitor puede estar detenido. |
-| 🔵 Azul | Trabajo en segundo plano. | Que se esté usando la pantalla. |
-| 🟣 Morado | Uso de la pantalla: abrir apps, tocar o desplazar. | Que la app pueda desbloquear el teléfono. |
-| 🟡 Amarillo | Hace falta una respuesta del propietario. | El contenido de la pregunta: consúltalo en el chat. |
-| 🔴 Rojo | Parado, terminado o sin señal reciente. | La causa exacta de la parada o si se agotó una cuota. |
+Capturas reales de la beta 2 en un emulador Android 16, sin cuentas ni datos personales. Son dos posiciones de desplazamiento de la misma pantalla.
 
-Como los dos servicios pertenecen ahora a una sola app, la entrada «ADB Link» en «Aplicaciones activas» puede aparecer por cualquiera de ellos. Esa entrada, por sí sola, no confirma que ADB responda: consulta el aviso «ADB» o abre la comprobación de la app.
+## Un recorrido de la app
 
-Los canales son silenciosos. Puedes ocultar sus notificaciones sin que la app vuelva a pedir permiso ni cree canales alternativos. Ocultar el punto no detiene ADB, Shizuku+, Tailscale ni el trabajo del PC.
+<p align="center"><a href="https://github.com/ByXuXy88/adb-link/releases/download/v0.1.0-beta.2/recorrido-adb-link.mp4"><img src="docs/images/recorrido-preview.gif" alt="Vista previa del recorrido real de ADB Link" width="240"/></a></p>
 
-## Empezar
+<p align="center"><a href="https://github.com/ByXuXy88/adb-link/releases/download/v0.1.0-beta.2/recorrido-adb-link.mp4">Ver o descargar el recorrido · MP4 · 15 segundos aproximadamente · sin audio</a></p>
 
-1. Instala el APK de [Releases](https://github.com/ByXuXy88/adb-link/releases). Abre **ADB Link** y pulsa **Activar monitor y comprobar**.
-2. Prepara la conexión siguiendo la [guía](docs/GUIA.md). Tailscale y ADB son configuraciones distintas.
-3. Si quieres el punto, autoriza la superposición. La accesibilidad es opcional, de activación manual, y solo dibuja el punto también en el bloqueo; no solicita contenido de ventanas, eventos, gestos, capturas ni teclas.
-4. Configura el [relé del PC](docs/GUIA.md#punto-de-codex-opcional). El APK solo no sabe lo que hace Codex.
+Grabado en un emulador con la app ya instalada. Muestra los controles y cambios de color enviados desde el PC; no demuestra la instalación, una conexión por datos del emulador ni la recuperación tras reiniciar un teléfono.
 
-**Detener ADB Link desde Android detiene los indicadores de esta app; no apaga el servicio ADB de Android.** No es un interruptor de seguridad. No abras puertos del router ni desactives la autenticación ADB. El listener TCP de Android puede escuchar en otras interfaces además de Tailscale; revisa [Seguridad](docs/GUIA.md#seguridad-y-límites).
+## Cómo funciona la conexión
 
-## Compilar
+<p align="center"><a href="docs/conexion.png"><img src="docs/conexion.png" alt="Preparar ADB, conectar móvil y PC mediante Tailscale y consultar el estado" width="950"/></a></p>
 
-Necesitas Python 3.10+, JDK 17+ (probado con 21), Android SDK 36 y Build Tools 36.0.0. No hay dependencias de terceros dentro del APK.
+Primero preparas ADB en una Wi-Fi de confianza. Después, con Tailscale conectado en móvil y PC y ADB operativo, puedes continuar por datos móviles. Tras reiniciar puede hacer falta volver a esa Wi-Fi: **Tailscale no inicia un ADB apagado**.
+
+[Abrir esquema en PNG](docs/conexion.png) · [Versión SVG](docs/conexion.svg) · [Conexión inicial y recuperación](docs/GUIA.md)
+
+## Empieza por aquí
+
+1. Instala **ADB-Link-0.1.0-beta.2.apk** desde [Releases](https://github.com/ByXuXy88/adb-link/releases/tag/v0.1.0-beta.2). Requiere **Android 14 o posterior**.
+2. Prepara Tailscale y ADB siguiendo [instalación y primeros pasos](docs/EMPEZAR.md).
+3. En ADB Link, pulsa **Activar monitor y comprobar**. Espera una respuesta real; una VPN conectada no basta.
+4. Si quieres el punto, autoriza su superposición y configura el relé del PC. La opción de bloqueo se activa manualmente en Android.
+5. Comprueba el teléfono por ADB antes de trabajar y acuerda cuándo se puede ocupar su pantalla.
+
+## Así debe quedar configurado
+
+<p align="center"><a href="docs/CONFIGURACION.md"><img src="docs/configuracion.png" alt="Ficha de valores de Tailscale, Shizuku+, Android y ADB Link" width="850"/></a></p>
+
+La ficha es una ilustración de valores, no una captura de los ajustes del teléfono. [Ver rutas, controles y comprobación final por aplicación →](docs/CONFIGURACION.md)
+
+## Herramientas que necesitas
+
+| Herramienta | Función |
+|---|---|
+| <img src="docs/icons/tailscale.png" alt="" width="28"/> **[Tailscale](https://tailscale.com/download)** | Red privada entre tu móvil y tu PC. |
+| **[Android Platform Tools / ADB](https://developer.android.com/tools/adb)** | Conexión de depuración autorizada y operaciones del PC. |
+| <img src="docs/icons/shizuku-plus.png" alt="" width="28"/> **[Shizuku+](https://github.com/thejaustin/ShizukuPlus)** | Preparación y recuperación TCP en el método probado. |
+| <img src="docs/icons/adb-link.png" alt="" width="28"/> **ADB Link** | Monitor del protocolo y punto de actividad. |
+| **[scrcpy](https://github.com/Genymobile/scrcpy)**, opcional | Control visual sobre una conexión ADB operativa. |
+
+Cada persona usa su propia red y autoriza sus dispositivos. Las aplicaciones externas se descargan de sus autores; no están incluidas en este APK.
+
+## Qué indica cada color
+
+| Estado | Significado |
+|---|---|
+| 🔵 **Azul** | Trabajando en segundo plano. |
+| 🟣 **Morado** | Usando la pantalla: abrir apps, tocar o desplazar. |
+| 🟡 **Amarillo** | Hace falta una respuesta del propietario. |
+| 🔴 **Rojo** | Parado, terminado o sin señal reciente. No distingue por sí solo el motivo. |
+
+El punto depende del relé del PC. El aviso **ADB** depende de una comprobación local del protocolo. La entrada **ADB Link** de «Aplicaciones activas» puede aparecer por cualquiera de los servicios y no confirma por sí sola que ADB responda.
+
+## Estado de esta beta
+
+El relé y el protocolo tienen 30 pruebas unitarias; la app integrada superó nueve comprobaciones en Android 16 emulado. La actualización en segundo plano sobre Android 17 físico conservó la autorización de accesibilidad y se verificaron ADB, el estado azul y los bytes del APK instalado.
+
+La revisión visual del panel en el teléfono real y la repetición de su recuperación tras reiniciar con la app unificada siguen pendientes. Las pruebas anteriores de las utilidades separadas son antecedentes. [Pruebas, resultados y alcance](docs/VERIFICACION.md).
+
+## Privacidad y control
+
+**Ocultar o detener ADB Link no apaga Android ADB.** Tampoco desconectar Tailscale garantiza que el servicio haya dejado de escuchar en otras interfaces. No es un interruptor de seguridad.
+
+La app no captura la pantalla, no utiliza cámara ni micrófono y no cambia tu DNS, Shizuku+ o VPN. Puedes silenciar u ocultar sus notificaciones. El servicio opcional de accesibilidad únicamente dibuja el punto.
+
+[Privacidad](PRIVACY.md) · [Seguridad y límites](SECURITY.md) · [Problemas habituales](docs/PREGUNTAS.md)
+
+## Desarrollo
+
+Python 3.10+, JDK 17+ —probado con 21—, Android SDK 36 y Build Tools 36.0.0.
 
 ```powershell
-$env:ANDROID_HOME = 'C:\Android\sdk'
-$env:JAVA_HOME = 'C:\Java\jdk-21'
-python build.py
-```
-
-Genera `build/aligned.apk`, sin firmar. Para firmar con tu propia identidad, guarda el almacén fuera del repositorio y suministra la contraseña mediante una variable de entorno local:
-
-```powershell
-python build.py --keystore C:\Privado\release.p12 --alias release --password-env ADB_LINK_SIGNING_PASSWORD
+python build.py --sdk C:\Android\sdk --jdk C:\Java\jdk-21
 python -m unittest discover -s pc -p test_status.py
 ```
 
-El identificador `org.codex.workstatus` se conserva para poder actualizar la antigua utilidad Estado de Codex sin perder sus preferencias ni su componente de accesibilidad. No indica afiliación con OpenAI.
+La compilación genera un APK sin firmar. Una identidad de firma distinta no puede actualizar sobre el APK publicado.
 
-## Créditos
+[Compilar y probar](docs/COMPILAR.md) · [Contribuir](CONTRIBUTING.md) · [Cambios](CHANGELOG.md)
 
-Gracias a **RikkaApps**, **thejaustin** y los colaboradores de **Shizuku / Shizuku+**, al equipo de **Tailscale**, a **Android Open Source Project** y a **Genymobile / scrcpy**. Este proyecto reúne indicadores y documenta un flujo autorizado sobre su trabajo; cada herramienta sigue perteneciendo a sus autores. No distribuimos ni modificamos sus aplicaciones. El icono de depuración ADB procede de AOSP y conserva su aviso Apache 2.0. Véase [NOTICE](NOTICE).
+## Proyectos que lo hacen posible
 
-La conexión, el arranque automático y los permisos dependen del sistema. Consulta las [pruebas y limitaciones](docs/VERIFICACION.md) antes de utilizarlo en otro teléfono.
+Gracias a **RikkaApps**, a **thejaustin** y los colaboradores de **[Shizuku / Shizuku+](https://github.com/thejaustin/ShizukuPlus)**; al equipo de **[Tailscale](https://github.com/tailscale/tailscale-android)**; a **[Android Open Source Project](https://source.android.com/)** y a **[Genymobile / scrcpy](https://github.com/Genymobile/scrcpy)**.
+
+Cada herramienta conserva su autoría. El símbolo ADB procede de AOSP; los iconos y materiales de terceros conservan sus avisos. [Créditos y licencias](docs/CREDITOS.md) · [Apache 2.0](LICENSE) · [NOTICE](NOTICE).
+
+Proyecto comunitario independiente, sin afiliación ni respaldo oficial de OpenAI o de los autores de las herramientas citadas.

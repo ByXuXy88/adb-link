@@ -1,0 +1,39 @@
+name: Informar de un error
+description: Explica un problema de ADB Link con pasos para reproducirlo.
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: "Revisa primero las preguntas frecuentes. No incluyas cuentas, IPs personales, claves, códigos de vinculación ni conversaciones. Para vulnerabilidades consulta SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Versión de ADB Link
+      placeholder: "0.1.0-beta.2"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Modelo y versión de Android
+      placeholder: "Modelo del teléfono · Android 17"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Dónde sucede
+      options:
+        - Monitor ADB
+        - Punto de actividad
+        - Relé del PC
+        - Visibilidad en el bloqueo
+        - Documentación
+        - Otro
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      description: Indica qué hiciste, qué esperabas y qué ocurrió. Usa datos de ejemplo.
+    validations:
+      required: true
