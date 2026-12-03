@@ -1,0 +1,10 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/lock_description"
+  android:notificationTimeout="1000"
+  android:canRetrieveWindowContent="false"
+  android:canPerformGestures="false"
+  android:canRequestFilterKeyEvents="false"
+  android:canRequestTouchExplorationMode="false"
+  android:canTakeScreenshot="false"
+  android:isAccessibilityTool="false"
+  android:settingsActivity="org.codex.workstatus.MainActivity"/>

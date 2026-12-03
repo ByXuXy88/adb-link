@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.pyc
+*.p12
+*.jks
+*.keystore
+*.idsig
+phone.json
+active.json
+control.json
+health.json
+local.properties
